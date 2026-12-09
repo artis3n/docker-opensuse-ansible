@@ -1,28 +1,19 @@
 # docker-opensuse-ansible
 
-OpenSUSE Docker containers for Ansible playbook and role testing.
-Designed to be used for CI testing in <https://github.com/artis3n/ansible-role-tailscale>.
+openSUSE Tumbleweed container image for testing Ansible roles with Molecule: `ghcr.io/artis3n/docker-opensuse-tumbleweed-ansible:latest`.
 
-## Tags
+Boots systemd as PID 1, with Ansible installed from pip. Built for amd64 and arm64, and rebuilt weekly. Used in the CI of [artis3n.tailscale](https://github.com/artis3n/ansible-collection-tailscale).
 
-- `latest`: Latest stable version of Ansible and OpenSUSE.
+## Use
 
-The latest tag is a lightweight image for basic validation of Ansible playbooks.
+```sh
+docker run --detach --privileged --cgroupns=host \
+  --volume=/sys/fs/cgroup:/sys/fs/cgroup:rw \
+  ghcr.io/artis3n/docker-opensuse-tumbleweed-ansible:latest
+```
 
-## How to Build
+For Molecule, set `privileged: true`, `cgroupns_mode: host` and the same cgroup volume.
 
-This image is built any time a commit is made or merged to the `main` branch.
-But if you need to build the image on your own locally, do the following:
+## Develop
 
-  1. [Install Docker](https://docs.docker.com/install/).
-  2. `cd` into this directory.
-  3. Run `make build`.
-
-## How to Use
-
-1. [Install Docker](https://docs.docker.com/engine/installation/).
-2. Pull this image from Docker Hub: `docker pull artis3n/docker-opensuse-ansible:latest` (or use the image you built earlier).
-3. Run a container from the image: `docker run -id --privileged --volume=/sys/fs/cgroup:/sys/fs/cgroup:ro artis3n/docker-opensuse-ansible:latest`.
-4. Use Ansible inside the container:
-   1. `docker exec -t [container_id] ansible --version`
-   2. `docker exec -t [container_id] ansible-playbook /path/to/ansible/playbook.yml --syntax-check`
+`make install` installs goss. `make lint` runs pre-commit and hadolint. `make test` builds the image and runs the [goss](https://github.com/goss-org/goss) checks.
