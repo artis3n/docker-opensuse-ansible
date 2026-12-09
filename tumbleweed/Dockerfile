@@ -23,9 +23,10 @@ RUN zypper --non-interactive dup && \
   # Clean (purge) the repo cache
   zypper --non-interactive clean --all
 
+# /usr/local/bin/pip3 exists only if the upgrade installs a newer pip, so call pip as a module
 RUN /usr/bin/python3 -m pip install --break-system-packages -U pip setuptools wheel \
-  && /usr/local/bin/pip3 --version \
-  && /usr/local/bin/pip3 install --no-cache-dir --break-system-packages $pip_packages
+  && /usr/bin/python3 -m pip --version \
+  && /usr/bin/python3 -m pip install --no-cache-dir --break-system-packages $pip_packages
 
 # Without this, init won't start the enabled services. Starting the services
 # fails with one of:
@@ -39,5 +40,5 @@ CMD ["/usr/lib/systemd/systemd"]
 
 # Image metadata
 LABEL org.label-schema.vendor="Mesaguy" \
-      org.label-schema.name="OpenSUSE Linux leap 15.2 boot" \
-      org.label-schema.description="Image boots OpenSUSE Linux leap 15.2 via systemd"
+      org.label-schema.name="openSUSE Tumbleweed boot" \
+      org.label-schema.description="Image boots openSUSE Tumbleweed via systemd"
