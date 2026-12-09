@@ -40,5 +40,5 @@ CMD ["/usr/lib/systemd/systemd"]
 
 # Image metadata
 LABEL org.label-schema.vendor="Mesaguy" \
-      org.label-schema.name="OpenSUSE Linux leap 15.2 boot" \
-      org.label-schema.description="Image boots OpenSUSE Linux leap 15.2 via systemd"
+      org.label-schema.name="openSUSE Tumbleweed boot" \
+      org.label-schema.description="Image boots openSUSE Tumbleweed via systemd"

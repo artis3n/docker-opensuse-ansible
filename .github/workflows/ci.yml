@@ -25,7 +25,6 @@ jobs:
       fail-fast: false
       matrix:
         distro:
-          - leap
           - tumbleweed
 
     steps:
